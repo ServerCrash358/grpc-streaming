@@ -1,0 +1,20 @@
+# Generated gRPC stubs — regenerate with ./generate.sh
+*_pb2.py
+*_pb2_grpc.py
+*_pb2.pyi
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Env / secrets
+.env
+
+# OS
+.DS_Store
+Thumbs.db

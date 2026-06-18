@@ -1,0 +1,28 @@
+// chat.proto — the service contract.
+//
+// gRPC has four RPC kinds, defined purely by where you put the `stream` keyword:
+//   unary:               rpc Send(Msg) returns (Reply)              one in,  one out
+//   server streaming:    rpc Sub(Req) returns (stream Msg)          one in,  many out
+//   client streaming:    rpc Upload(stream Chunk) returns (Done)    many in, one out
+//   BIDIRECTIONAL:       rpc Chat(stream Msg) returns (stream Msg)  many in, many out
+//
+// Bidirectional streaming opens ONE long-lived HTTP/2 connection over which
+// both sides send messages independently and asynchronously — neither has to
+// wait for the other. That's exactly what a chat room needs: you type while
+// also receiving others' messages. This is what we implement below.
+
+syntax = "proto3";
+
+package chat;
+
+service ChatRoom {
+  // Both arrows are streams → bidirectional. The client sends a stream of
+  // messages it types; the server sends back a stream of everyone's messages.
+  rpc Chat(stream ChatMessage) returns (stream ChatMessage);
+}
+
+message ChatMessage {
+  string user = 1;   // who sent it
+  string text = 2;   // the message body
+  int64  ts   = 3;   // unix-millis timestamp, set by the server on broadcast
+}
